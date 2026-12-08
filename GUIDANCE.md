@@ -33,6 +33,7 @@ proxies on private networks. An application that isn't based on the boilerplate 
 | `APP_DEBUG` | `true` in development environments, `false` in the others. |
 | `SESSION_DRIVER`, `CACHE_STORE` | `database`, shared by every replica and the workers. |
 | `DATABASE_URL` | From the database link. Laravel reads only this, not the `DB_*` variables. |
+| `DB_CONNECTION` | Set by the Go service's database link to the driver, such as `pgsql`. Laravel Go reads it as the name of a connection in `cfg.Database.Connections` and refuses to start when there is none. The boilerplate ignores such a value on Wodby (`bootstrap/wodby.go`); an application not based on it must do the same or define that connection. |
 | `REDIS_URL`, `QUEUE_CONNECTION=redis` | From the Redis or Valkey link. Without the link, queued jobs go to the database. |
 
 The application skeleton compiles in the PostgreSQL driver only (`Drivers` in `bootstrap/app.go`). A `mysql://` URL from a MariaDB or MySQL link stops the application at start until `go.laravel.com/db/mysql` is added there.
