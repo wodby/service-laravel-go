@@ -2,7 +2,7 @@ name: laravel-go
 type: service
 from: go
 fromVersionConstraint: "^2.3.0"
-fromVersion: "2.3.3"
+fromVersion: "2.3.4"
 icon: laravel
 title: Laravel Go
 guidance: GUIDANCE.md
